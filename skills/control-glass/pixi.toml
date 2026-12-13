@@ -1,0 +1,17 @@
+[workspace]
+name = "control-glass"
+version = "0.1.0"
+description = "CDP live-debug control glass for DrissionPage / custom browser-automation flows"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64"]
+
+# Fully isolated env for this skill. Does NOT reuse any project/global env.
+[dependencies]
+python = ">=3.11,<3.13"
+psutil = ">=5.9"
+requests = ">=2.31"
+websocket-client = ">=1.6"
+
+[tasks]
+glass = "python scripts/glass.py"
+fwd = "python scripts/fwd.py"   # SOCKS5(auth) -> local HTTP CONNECT; run backgrounded
